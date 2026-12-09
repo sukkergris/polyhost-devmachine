@@ -6,7 +6,7 @@
 
 ## Known gotcha: root's `PATH` gets reset on login shells
 
-**Symptom:** `dotnet`, `csharp-ls`, `dotnet-script`, `csharpier`, and `dotnet-format`
+**Symptom:** `dotnet`, `csharp-ls`, `csharpier`, and `dotnet-format`
 are all installed and on `PATH` inside the image (`ENV PATH=...` in
 [`build/Dockerfile.debian`](../build/Dockerfile.debian)), but they disappear —
 `command not found` — as soon as you're in a **login** shell:

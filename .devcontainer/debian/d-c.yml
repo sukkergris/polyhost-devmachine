@@ -1,6 +1,6 @@
-name: polyhost-devcontainer-builder
+name: polyhost-devmachine-debian
+
 services:
-  # Define our main development service, let's call it 'dev'
   dev:
     build:
       context: .
@@ -8,20 +8,35 @@ services:
       args:
         DEVCONTAINER_BASE_IMAGE: ${DEVCONTAINER_BASE_IMAGE}
         IMAGE_TAG: ${IMAGE_TAG}
+      additional_contexts:
+        tmp: /tmp # compose v5 bake fix, se devmachine-debian/docs
+    command: sleep infinity
+    ulimits:
+      core: 0 # ingen core dumps i workspace ved crash
+    environment:
+      GH_CONFIG_DIR: /home/container-user/.gh
+      HISTFILE: /home/container-user/.zsh-history/.zsh_history
     volumes:
       - ../..:/xyz:cached
-      - copilot-polyhost-devmachine:/root/.copilot
-      - continue-polyhost-devmachine:/root/.continue
-      - claude-polyhost-devmachine:/root/.claude
-      - claude-json-polyhost-devmachine:/root/.claude-json
-    command: sleep infinity
+      # Named volumes (not host binds): logins, settings and history
+      # live inside Docker only and survive rebuilds.
+      - polyhost-devmachine-claude:/home/container-user/.claude
+      - polyhost-devmachine-gemini:/home/container-user/.gemini
+      - polyhost-devmachine-cline:/home/container-user/.cline
+      - polyhost-devmachine-aider:/home/container-user/.aider
+      - polyhost-devmachine-zsh-history:/home/container-user/.zsh-history
+      - polyhost-devmachine-gh:/home/container-user/.gh
 
 volumes:
-  copilot-polyhost-devmachine:
-    name: setup-polyhost-devmachine-debian_copilot-polyhost-devmachine
-  continue-polyhost-devmachine:
-    name: setup-polyhost-devmachine-debian_continue-polyhost-devmachine
-  claude-polyhost-devmachine:
-    name: setup-polyhost-devmachine-debian_claude-polyhost-devmachine
-  claude-json-polyhost-devmachine:
-    name: setup-polyhost-devmachine-debian_claude-json-polyhost-devmachine
+  polyhost-devmachine-claude:
+    name: polyhost-devmachine-debian_polyhost-devmachine-claude
+  polyhost-devmachine-gemini:
+    name: polyhost-devmachine-debian_polyhost-devmachine-gemini
+  polyhost-devmachine-cline:
+    name: polyhost-devmachine-debian_polyhost-devmachine-cline
+  polyhost-devmachine-aider:
+    name: polyhost-devmachine-debian_polyhost-devmachine-aider
+  polyhost-devmachine-zsh-history:
+    name: polyhost-devmachine-debian_polyhost-devmachine-zsh-history
+  polyhost-devmachine-gh:
+    name: polyhost-devmachine-debian_polyhost-devmachine-gh
