@@ -53,11 +53,18 @@ task build:devcontainer-base-local
 
 The image namespace, repository name, and tag are configured in [build/.env](build/.env).
 
-To push a versioned image:
+Images are published by [.github/workflows/publish.yml](.github/workflows/publish.yml),
+which builds natively on amd64 and arm64 runners and pushes one multi-arch tag.
+Bump `IMAGE_TAG` in `build/.env`, then push a version tag:
 
 ```bash
-task push   # multi-arch: linux/amd64 + linux/arm64
+git tag -a v0.0.1 -m "v0.0.1" && git push --follow-tags
 ```
+
+It can also be started manually from the Actions tab (`workflow_dispatch`).
+Requires repo secrets `DOCKERHUB_USERNAME` and `DOCKERHUB_TOKEN`.
+
+`task push` does the same locally, but arm64 runs under QEMU and is slow.
 
 ## Contributing
 
