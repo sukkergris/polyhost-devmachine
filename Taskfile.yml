@@ -1,11 +1,37 @@
 version: "3"
 
-includes:
-  mac:
-    taskfile: ./Taskfile.MacOS.yml
+dotenv: ["build/.env"]
+
+vars:
+  IMAGE: "{{.IMAGE_NAMESPACE}}/{{.IMAGE_NAME}}:{{.IMAGE_TAG}}"
+  PLATFORMS: linux/amd64,linux/arm64
 
 tasks:
   default:
     cmds:
-      - task -l
+      - "{{.TASK_EXE}} -l"
     silent: true
+
+  build:
+    desc: Build image for this machine's arch and load it into local Docker ({{.IMAGE}})
+    cmds:
+      - docker buildx build --load -f build/Dockerfile.debian -t {{.IMAGE}} build
+
+  push:
+    desc: Build multi-arch image ({{.PLATFORMS}}) and push it to the registry
+    aliases: [build-and-push]
+    preconditions:
+      - sh: '[ "$(uname)" != Linux ] || [ -e /proc/sys/fs/binfmt_misc/qemu-aarch64 ]'
+        msg: "QEMU mangler til arm64: sudo pacman -S qemu-user-static qemu-user-static-binfmt"
+    cmds:
+      - build/push-with-retry.sh {{.IMAGE}} {{.PLATFORMS}}
+
+  build:devcontainer-base-local:
+    desc: Build local base image for devcontainer without pulling from registry
+    cmds:
+      - docker build -f build/Dockerfile.debian -t polyhost-devcontainer:debian-local build
+
+  devcontainer:sync-env:
+    desc: Regenerate .devcontainer/debian/.env from build/.env (registry/tag)
+    cmds:
+      - .devcontainer/scripts/sync-build-env.sh

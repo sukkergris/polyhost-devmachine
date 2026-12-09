@@ -16,7 +16,7 @@ A Debian-based development machine and devcontainer setup for local software wor
 ## Repository layout
 
 - [build/Dockerfile.debian](build/Dockerfile.debian) — the base image definition
-- [build/docker-compose.yml](build/docker-compose.yml) — local image build configuration
+- [build/push-with-retry.sh](build/push-with-retry.sh) — multi-arch (amd64 + arm64) buildx push
 - [.devcontainer/debian/devcontainer.json](.devcontainer/debian/devcontainer.json) — devcontainer entry point
 - [Taskfile.yml](Taskfile.yml) — common build and sync tasks
 - [docs/README.md](docs/README.md) — project notes and operational gotchas
@@ -24,9 +24,13 @@ A Debian-based development machine and devcontainer setup for local software wor
 
 ## Prerequisites
 
-- Docker
+- Docker with buildx (on Linux: containerd image store enabled, for multi-arch builds)
 - VS Code with the Dev Containers extension
 - Git
+- [Task](https://taskfile.dev) — on Arch: `sudo pacman -S go-task` (binary is `go-task`)
+- For `task push` on Linux: QEMU for arm64 emulation — on Arch:
+  `sudo pacman -S qemu-user-static qemu-user-static-binfmt`
+  (Docker Desktop on macOS has this built in)
 
 ## Quick start
 
@@ -52,7 +56,7 @@ The image namespace, repository name, and tag are configured in [build/.env](bui
 To push a versioned image:
 
 ```bash
-task build-and-push
+task push   # multi-arch: linux/amd64 + linux/arm64
 ```
 
 ## Contributing

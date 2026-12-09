@@ -7,14 +7,18 @@ devcontainer's base image are controlled from a **single source of truth**:
 ```dotenv
 IMAGE_NAMESPACE=isuperman
 IMAGE_NAME=polyhost-devcontainer
-IMAGE_TAG=debian-0.0.0
+IMAGE_TAG=debian-0.0.1
 ```
 
-[`build/docker-compose.yml`](../build/docker-compose.yml) builds/tags the
-image as `${IMAGE_NAMESPACE}/${IMAGE_NAME}:${IMAGE_TAG}`, and `task build` /
-`task push` (via [`build/push-with-retry.sh`](../build/push-with-retry.sh))
-both read it automatically — Compose resolves `.env` relative to the compose
-file's own directory (`build/`), no extra flags needed.
+[`Taskfile.yml`](../Taskfile.yml) loads it and tags the image as
+`${IMAGE_NAMESPACE}/${IMAGE_NAME}:${IMAGE_TAG}`. `task build` builds for the
+local arch only (`--load`); `task push` (via
+[`build/push-with-retry.sh`](../build/push-with-retry.sh)) builds
+`linux/amd64` + `linux/arm64` with buildx and pushes one multi-arch manifest,
+so Mac (arm64) and Linux (amd64) pull the same tag.
+
+On Arch, arm64 emulation needs QEMU:
+`sudo pacman -S qemu-user-static qemu-user-static-binfmt`.
 
 ## One repo, multiple tags
 
@@ -22,7 +26,7 @@ file's own directory (`build/`), no extra flags needed.
 base-image flavor this project builds — the flavor and version both live in
 the **tag**, not the repo name:
 
-- `debian-0.0.0` — this project's Debian devcontainer, current version
+- `debian-0.0.1` — this project's Debian devcontainer, current version
 - future flavors follow the same pattern, e.g. `alpine-0.0.1`, `arch-0.0.1`
 
 This mirrors the account's existing convention
