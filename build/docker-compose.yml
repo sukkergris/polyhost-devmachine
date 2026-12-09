@@ -1,6 +1,0 @@
-services:
-  debian-mac:
-    image: ${IMAGE_NAMESPACE}/${IMAGE_NAME}:${IMAGE_TAG}
-    build:
-      context: .
-      dockerfile: Dockerfile.debian
