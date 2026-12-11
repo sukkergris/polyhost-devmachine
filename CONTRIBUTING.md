@@ -18,12 +18,6 @@ Use the provided devcontainer or build the image locally:
 task build
 ```
 
-For a local devcontainer base build:
-
-```bash
-task build:devcontainer-base-local
-```
-
 ## Coding expectations
 
 - Prefer small, reviewable commits.

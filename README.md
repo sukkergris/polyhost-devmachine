@@ -43,12 +43,6 @@ A Debian-based development machine and devcontainer setup for local software wor
 task build
 ```
 
-For a local base-image build without a registry dependency:
-
-```bash
-task build:devcontainer-base-local
-```
-
 ## Build and publish
 
 The image namespace, repository name, and tag are configured in [build/.env](build/.env).

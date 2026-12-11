@@ -5,6 +5,8 @@ ENV DEBIAN_FRONTEND=noninteractive \
     LANG=C.UTF-8 \
     DOTNET_ROOT=/opt/dotnet
 
+ARG USER_BIN=/usr/local/bin
+
 RUN apt-get update && apt-get install -y --no-install-recommends \
     # Shells & terminal multiplexer
     bash \
@@ -66,7 +68,7 @@ RUN case "${TARGETARCH}" in \
     curl -fLO "https://github.com/neovim/neovim/releases/download/${NVIM_VERSION}/${NVIM_FILE}" && \
     tar -C /opt -xzf "${NVIM_FILE}" && \
     rm "${NVIM_FILE}" && \
-    ln -s "/opt/nvim-linux-${NVIM_ARCH}/bin/nvim" /usr/local/bin/nvim
+    ln -s "/opt/nvim-linux-${NVIM_ARCH}/bin/nvim" ${USER_BIN}/nvim
 
 ENV TASK_VERSION=v3.54.0
 RUN case "${TARGETARCH}" in \
@@ -74,12 +76,19 @@ RUN case "${TARGETARCH}" in \
     arm64) TASK_ARCH="arm64" ;; \
     *) echo "Unsupported TARGETARCH: ${TARGETARCH}" && exit 1 ;; \
     esac && \
-    curl -fL "https://github.com/go-task/task/releases/download/${TASK_VERSION}/task_linux_${TASK_ARCH}.tar.gz" | tar -xz -C /usr/local/bin task
+    curl -fL "https://github.com/go-task/task/releases/download/${TASK_VERSION}/task_linux_${TASK_ARCH}.tar.gz" | tar -xz -C ${USER_BIN} task
 
 # .NET SDK (fixed version, system-wide; includes the .NET and ASP.NET Core runtimes)
 RUN curl -fsSL https://dot.net/v1/dotnet-install.sh -o /tmp/dotnet-install.sh && \
     bash /tmp/dotnet-install.sh --version 11.0.101 --install-dir $DOTNET_ROOT && \
     rm /tmp/dotnet-install.sh
+
+# Coding agent (OpenRouter via `opencode auth login`). List: https://github.com/anomalyco/opencode/releases
+ARG OPENCODE_VERSION=2.4.3
+RUN OPENCODE_ARCH="$([ "$TARGETARCH" = amd64 ] && echo x64 || echo "$TARGETARCH")" \
+    && curl -fsSL "https://github.com/anomalyco/opencode/releases/download/v${OPENCODE_VERSION}/opencode-linux-${OPENCODE_ARCH}.tar.gz" \
+    | tar -xz -C ${USER_BIN} --no-same-owner opencode
+
 
 USER $USERNAME
 WORKDIR /home/$USERNAME

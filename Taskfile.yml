@@ -26,11 +26,6 @@ tasks:
     cmds:
       - build/push-with-retry.sh {{.IMAGE}} {{.PLATFORMS}}
 
-  build:devcontainer-base-local:
-    desc: Build local base image for devcontainer without pulling from registry
-    cmds:
-      - docker build -f build/Dockerfile.debian -t polyhost-devcontainer:debian-local build
-
   devcontainer:sync-env:
     desc: Regenerate .devcontainer/debian/.env from build/.env (registry/tag)
     cmds:
