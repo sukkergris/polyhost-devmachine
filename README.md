@@ -28,6 +28,8 @@ A Debian-based development machine and devcontainer setup for local software wor
 - VS Code with the Dev Containers extension
 - Git
 - [Task](https://taskfile.dev) — on Arch: `sudo pacman -S go-task` (binary is `go-task`)
+  - The image installs Task as `task` and symlinks it to `go-task`, so a VS Code setting
+    `"taskfile": { "path": "go-task" }` from the Arch host also works inside the container.
 - For `task push` on Linux: QEMU for arm64 emulation — on Arch:
   `sudo pacman -S qemu-user-static qemu-user-static-binfmt`
   (Docker Desktop on macOS has this built in)

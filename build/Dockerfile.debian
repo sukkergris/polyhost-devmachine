@@ -76,7 +76,8 @@ RUN case "${TARGETARCH}" in \
     arm64) TASK_ARCH="arm64" ;; \
     *) echo "Unsupported TARGETARCH: ${TARGETARCH}" && exit 1 ;; \
     esac && \
-    curl -fL "https://github.com/go-task/task/releases/download/${TASK_VERSION}/task_linux_${TASK_ARCH}.tar.gz" | tar -xz -C ${USER_BIN} task
+    curl -fL "https://github.com/go-task/task/releases/download/${TASK_VERSION}/task_linux_${TASK_ARCH}.tar.gz" | tar -xz -C ${USER_BIN} task && \
+    ln -s ${USER_BIN}/task ${USER_BIN}/go-task
 
 # .NET SDK (fixed version, system-wide; includes the .NET and ASP.NET Core runtimes)
 RUN curl -fsSL https://dot.net/v1/dotnet-install.sh -o /tmp/dotnet-install.sh && \
