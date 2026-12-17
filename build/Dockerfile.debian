@@ -17,6 +17,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     tree \
     unzip \
     procps \
+    iputils-ping \
     gettext-base \
     # Security / TLS
     gnupg \
