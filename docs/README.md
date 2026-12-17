@@ -3,6 +3,8 @@
 - [Registry configuration](registry-configuration.md) — how `build/.env` drives
   both the pushed image and the devcontainer's base image, and how to switch
   to a private registry.
+- [Releasing](release.md) — step-by-step: bump, tag, push, verify the
+  multi-arch image built by GitHub Actions.
 
 ## Known gotcha: root's `PATH` gets reset on login shells
 
