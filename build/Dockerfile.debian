@@ -90,15 +90,14 @@ RUN OPENCODE_ARCH="$([ "$TARGETARCH" = amd64 ] && echo x64 || echo "$TARGETARCH"
     && curl -fsSL "https://github.com/anomalyco/opencode/releases/download/v${OPENCODE_VERSION}/opencode-linux-${OPENCODE_ARCH}.tar.gz" \
     | tar -xz -C ${USER_BIN} --no-same-owner opencode
 
-
-USER $USERNAME
-WORKDIR /home/$USERNAME
-
 ENV NVM_DIR=/home/$USERNAME/.nvm
 ENV PATH="/home/$USERNAME/.local/bin:/home/$USERNAME/.dotnet/tools:$NVM_DIR/current:$DOTNET_ROOT:$PATH"
 
 # Debian's /etc/profile resets PATH on login shells (bash -l); re-assert it.
-RUN echo "export PATH=\"$PATH\"" | sudo tee /etc/profile.d/00-devmachine-path.sh >/dev/null
+RUN echo "export PATH=\"$PATH\"" > /etc/profile.d/00-devmachine-path.sh
+
+USER $USERNAME
+WORKDIR /home/$USERNAME
 
 # Claude Code (native installer, lands in ~/.local/bin)
 RUN curl -fsSL https://claude.ai/install.sh | bash
