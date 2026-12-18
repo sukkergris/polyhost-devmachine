@@ -18,6 +18,8 @@ services:
       HISTFILE: /home/container-user/.zsh-history/.zsh_history
     volumes:
       - ../..:/xyz:cached
+      # Shared memory for all AI agents, same path as on the host
+      - ${HOME}/Code/agent-memory:/home/container-user/Code/agent-memory
       # Named volumes (not host binds): logins, settings and history
       # live inside Docker only and survive rebuilds.
       - polyhost-devmachine-claude:/home/container-user/.claude
