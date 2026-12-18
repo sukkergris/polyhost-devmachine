@@ -13,3 +13,10 @@ if ! ssh-keygen -F github.com >/dev/null 2>&1; then
 fi
 
 bash /xyz/.devcontainer/scripts/install-global-npm-tools.sh || echo "WARNING: npm tools install failed" >&2
+
+# Shared agent instructions: every harness points at ~/Code/agent-memory/AGENTS.md.
+mkdir -p "$HOME/.claude" "$HOME/.gemini" "$HOME/.codex"
+for f in "$HOME/.claude/CLAUDE.md" "$HOME/.gemini/GEMINI.md"; do
+  grep -qs agent-memory/AGENTS.md "$f" || echo "@~/Code/agent-memory/AGENTS.md" >>"$f"
+done
+ln -sf "$HOME/Code/agent-memory/AGENTS.md" "$HOME/.codex/AGENTS.md"

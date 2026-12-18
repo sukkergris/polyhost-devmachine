@@ -5,6 +5,7 @@
   to a private registry.
 - [Releasing](release.md) — step-by-step: bump, tag, push, verify the
   multi-arch image built by GitHub Actions.
+- [Agent-memory](agent-memory.md) — shared memory and instructions for all AI agents, plus a reusable setup prompt.
 
 ## Known gotcha: root's `PATH` gets reset on login shells
 
