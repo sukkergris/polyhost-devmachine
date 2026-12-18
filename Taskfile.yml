@@ -30,3 +30,8 @@ tasks:
     desc: Regenerate .devcontainer/debian/.env from build/.env (registry/tag)
     cmds:
       - .devcontainer/scripts/sync-build-env.sh
+
+  validate:image-build:
+    desc: Show the published image and its platforms ({{.IMAGE}})
+    cmds:
+      - docker buildx imagetools inspect {{.IMAGE}}

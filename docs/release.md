@@ -17,6 +17,12 @@ is needed for testing.
    The workflow tags the image from `IMAGE_TAG`, **not** from the git tag.
    Forgetting this overwrites the previous image on Docker Hub.
 
+   Then regenerate the devcontainer's `.env` so the tags match:
+
+   ```sh
+   task devcontainer:sync-env
+   ```
+
 2. **Test locally** (own arch only):
 
    ```sh
@@ -30,6 +36,9 @@ is needed for testing.
    git commit -m "chore(release): bump image tag to debian-0.0.4"
    git push
    ```
+
+   Wait for CI to go green (`gh run watch`): the publish workflow does not
+   wait for CI.
 
 4. **Tag the commit that contains the changes** and push the tag:
 
@@ -49,7 +58,7 @@ is needed for testing.
 
    ```sh
    gh run watch
-   docker buildx imagetools inspect isuperman/polyhost-devcontainer:debian-0.0.4
+   task validate:image-build
    ```
 
    The inspect output must list both `linux/amd64` and `linux/arm64`.
